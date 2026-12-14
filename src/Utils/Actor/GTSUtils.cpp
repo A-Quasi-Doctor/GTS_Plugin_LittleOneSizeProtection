@@ -350,6 +350,13 @@ namespace GTS {
 	}
 
 	bool DisallowSizeDamage(Actor* a_source, Actor* a_target) {
+				if (Config::General.bPermanentTinyProtection && a_source && a_target) {
+			if (a_source->IsPlayerRef() || IsTeammate(a_source)) {
+				if (!IsHostile(a_source, a_target)) {
+					return true;
+				}
+			}
+		}
 		auto transient = Transient::GetActorData(a_source);
 		if (transient) {
 			if (transient->ProtectionEnabled == false) {
