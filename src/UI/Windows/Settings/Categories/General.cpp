@@ -353,11 +353,13 @@ namespace GTS {
 
 			PSString T0 = "Protect essential NPCs from being crushed, eaten, or affected by size-related spells/actions.";
 			PSString T1 = "Protect followers from being crushed, eaten, or affected by size-related spells/actions.";
+			PSString T2 = "Permanently enable Protect Small Ones. The player and followers won't deal size damage to non-hostile actors.";
 
 			if (ImGui::CollapsingHeader("Protect Actors", ImUtil::HeaderFlagsDefaultOpen)) {
 				ImGuiEx::CheckBox("Protect Essential NPCs",&Config::General.bProtectEssentials, T0);
 				ImGui::SameLine();
 				ImGuiEx::CheckBox("Protect Followers",&Config::General.bProtectFollowers, T1);
+				ImGuiEx::CheckBox("Permanent Protect Small Ones",&Config::General.bPermanentTinyProtection, T2);
 				ImGui::Spacing();
 			}
 	}
