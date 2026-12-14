@@ -42,6 +42,7 @@ struct SettingsGeneral_t {
     // Protection toggles
     bool bProtectEssentials = true;
     bool bProtectFollowers = true;
+    bool bPermanentTinyProtection = false;
 
     // Gameplay enhancements
     bool bDynamicSizePlayer = false;
